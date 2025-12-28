@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 - Diep Anh</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Segoe+UI&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           PHẦN 1: CSS CẤU TRÚC CHÍNH
+           ========================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            width: 100%; height: 100%;
+            overflow: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212; 
+        }
+
+        /* --- INTRO SCREEN --- */
+        #intro-section {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background-color: #121212;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100;
+            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        #intro-section.slide-up { transform: translateY(-100vh); }
+
+        .signature-container { width: 100%; max-width: 800px; text-align: center; }
+        svg { width: 100%; height: auto; min-height: 300px; }
+        text { fill: transparent; stroke: #ffffff; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+        .text-welcome {
+            font-family: 'Pinyon Script', cursive; font-size: 50px; letter-spacing: 2px;
+            stroke-dasharray: 500; stroke-dashoffset: 500;
+            animation: writeText 3s ease-out forwards, fillText 2s ease-out 3s forwards; opacity: 0.9;
+        }
+        .text-name {
+            font-family: 'Great Vibes', cursive; font-size: 110px;
+            stroke-dasharray: 1000; stroke-dashoffset: 1000;
+            animation: writeText 4s ease-out 1s forwards, fillText 2s ease-out 4.5s forwards, glowEffect 3s infinite alternate 5s;
+        }
+        @keyframes writeText { to { stroke-dashoffset: 0; } }
+        @keyframes fillText { from { fill: transparent; } to { fill: #ffffff; stroke-width: 0.5px; } }
+        @keyframes glowEffect { from { filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3)); } to { filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8)); } }
+
+        /* --- MAIN CONTENT SECTION --- */
+        #main-section {
+            position: absolute; top: 0; left: 0;
+            width: 100%; min-height: 100vh;
+            transform: translateY(100vh);
+            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: 50;
+        }
+        #main-section.slide-in { transform: translateY(0); }
+        #main-section.scrollable-mode { position: relative; transform: none; }
+
+        .background-layer {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100vh; z-index: -1;
+            background-image: url('https://img.sanishtech.com/u/91b3654564e739ff36ec1b9ffbeedcbc.png'); 
+            background-size: cover; background-position: center;
+        }
+
+        .container {
+            width: 100%; max-width: 1000px; margin: 0 auto;
+            padding-bottom: 50px; padding-top: 50px;
+        }
+
+        .header-banner { text-align: center; padding-top: 40px; margin-bottom: 40px; }
+        .header-title {
+            background: rgba(255, 255, 230, 0.9); display: inline-block;
+            padding: 15px 40px; border-radius: 50px; font-size: 2rem;
+            color: #f39c12; font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 2px solid #f1c40f;
+        }
+
+        /* TEXT BOX STYLES */
+        .msg-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px; border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 60px 20px; width: 90%; max-width: 500px;
+            position: relative; font-size: 1rem; line-height: 1.6; color: #333;
+            opacity: 0; transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+        }
+        .msg-box h3 { margin-bottom: 10px; color: #000; font-weight: 700; }
+        .slide-from-left { margin-right: auto; margin-left: 20px; transform: translateX(-150px); }
+        .slide-from-right { margin-left: auto; margin-right: 20px; transform: translateX(150px); }
+        .msg-box.active { opacity: 1; transform: translateX(0); }
+
+        /* =========================================
+           PHẦN 2: CSS GAME LÌ XÌ (ĐÃ XÓA LỊCH SỬ)
+           ========================================= */
+        
+        .game-section-wide {
+            margin-top: 100px; margin-bottom: 100px;
+            width: 100%;
+            position: relative;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,215,0,0.3);
+            text-align: center;
+            opacity: 0; 
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .game-section-wide.active { opacity: 1; transform: translateY(0); }
+
+        .game-title {
+            color: #f1c40f; margin-bottom: 40px;
+            font-family: 'Segoe UI', sans-serif; text-transform: uppercase;
+            letter-spacing: 2px; text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+            font-size: 1.8rem;
+        }
+
+        .game-area {
+            position: relative; width: 100%; height: 350px;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .lixi {
+            width: 140px; height: 210px;
+            background-color: #e74c3c; border: 3px solid #f1c40f; border-radius: 12px;
+            position: absolute; cursor: pointer;
+            transition: transform 0.4s ease-in-out;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+            background-size: cover; background-position: center;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 2rem; color: yellow;
+        }
+        .lixi:hover { filter: brightness(1.2); box-shadow: 0 0 15px rgba(241, 196, 15, 0.5); z-index: 10; }
+
+        #shuffle-btn {
+            margin-top: 30px; padding: 15px 50px; font-size: 1.3rem;
+            background: linear-gradient(45deg, #f1c40f, #f39c12);
+            color: #fff; border: none; border-radius: 50px; cursor: pointer;
+            font-weight: bold; box-shadow: 0 5px 20px rgba(243, 156, 18, 0.4);
+            transition: all 0.3s;
+        }
+        #shuffle-btn:disabled { background: #7f8c8d; cursor: not-allowed; box-shadow: none; }
+        #shuffle-btn:hover:not(:disabled) { transform: scale(1.05); }
+
+        /* Modal Nút X */
+        .modal {
+            display: none; position: fixed; z-index: 9999;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background-color: #fff; padding: 40px; border-radius: 20px;
+            text-align: center; width: 90%; max-width: 450px;
+            border: 4px solid #f1c40f; position: relative;
+            animation: zoomIn 0.4s ease;
+        }
+        .modal h2 { color: #e74c3c; margin-bottom: 15px; }
+        .highlight { color: #c0392b; font-weight: bold; font-size: 1.5rem; }
+        
+        .close-x {
+            position: absolute; top: 10px; right: 15px;
+            font-size: 2rem; color: #aaa; cursor: pointer;
+            transition: color 0.3s; line-height: 1;
+        }
+        .close-x:hover { color: #e74c3c; }
+
+        @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .msg-box { margin: 40px auto; width: 90%; }
+            .slide-from-left { transform: translateX(-50px); }
+            .slide-from-right { transform: translateX(50px); }
+            .lixi { width: 90px; height: 135px; }
+            .game-area { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-section">
+        <div class="signature-container">
+            <svg viewBox="0 0 800 300">
+                <text x="50%" y="30%" text-anchor="middle" class="text-welcome">Welcome back</text>
+                <text x="50%" y="70%" text-anchor="middle" class="text-name">Do Diep Anh</text>
+            </svg>
+        </div>
+    </div>
+
+    <div id="main-section">
+        <div class="background-layer"></div>
+        
+        <div class="container">
+            <div class="header-banner">
+                <div class="header-title">HAPPY NEW YEAR</div>
+            </div>
+
+            <div class="msg-box slide-from-left">
+                <h3>Farewell 2025,</h3>
+                <p>Chắc là một năm đầy biến động của bạn nhỉ, chuyện vui có mà chuyện buồn thì cũng không ít. Thôi thì ta sẽ gạt nỗi buồn sang một bên mà bước tới niềm vui nhé, chúc mừng Diệp Anh đã đậu vào ngôi trường mà bạn mong muốn và dần tìm lại những phút giây bình yên sau khi đào thải được những mối quan hệ tiêu cực.</p>
+            </div>
+
+            <div class="msg-box slide-from-right">
+                <h3>Dear 2026</h3>
+                <p>Bước sang năm 2026, chúc cho phật sống Thái Hà tiền nhiều như số bài viết buồn đăng lại trên threads, ngân lượng đầy ắp bằng số nước mắt và công sức đã bỏ ra trong năm 2025. Đầu tư HDPE thì ngon luôn.</p>
+            </div>
+
+            <div class="msg-box slide-from-right">
+                <p>Luôn mang trong mình tâm trạng cực khoái, hưng phấn và tràn đầy năng lượng nhất =))), để dù có rơi vào màn đêm thì bạn vẫn tìm thấy ánh sáng ở phía cuối con đường.</p>
+            </div>
+
+            <div class="msg-box slide-from-right">
+                <p>Chúc Diệp Anh càng ngày trên thông thiên văn dưới tường địa lí. Sau này thành học bá HANU đi thi A với A+ mang tấm bằng xuất sắc về thì oai nhất cái phố Thái Hà này luôn.</p>
+            </div>
+
+            <div class="msg-box slide-from-right">
+                <p>Nếu điều gì có thể xinh đẹp hơn bạn thì chỉ có thể là bạn của tương lai. Chúc bông hoa nhỏ của nhà họ Đỗ càng ngày càng đẹp đôi mắt đất đôi môi ạ, luôn luôn khoác trên mình vẻ đẹp sắc sảo khiến bao người say đắm nhá.</p>
+            </div>
+
+            <div class="msg-box slide-from-right">
+                <p>Năm mới mong là Diệp Anh sẽ kiên nhẫn hơn trong tình yêu, đừng vì một phút chót dại mà khiến cho bản thân bạn “ ra dại “ nhóo.</p>
+            </div>
+
+            <div class="msg-box slide-from-right">
+                <p>Năm mới mở bát cho bạn iu lì xì nhỏ, mở bát cho bạn iu càng thêm nhiều may mắn, đánh đâu thắng đó, chiến thắng trên chiến trường và giành nhiều chiến tích.</p>
+            </div>
+
+            <div id="game-wrapper" class="game-section-wide"> 
+                <h2 class="game-title">Lucky Tester</h2>
+                
+                <div class="game-area">
+                    <div class="lixi" id="lixi-0" onclick="pickLixi(0)" style="background-image: url('https://img.sanishtech.com/u/58b47d7ddffae58ea742daec4af2e237.png');"></div>
+                    <div class="lixi" id="lixi-1" onclick="pickLixi(1)" style="background-image: url('https://img.sanishtech.com/u/57b888aa328eba38469957d10277123f.png');"></div>
+                    <div class="lixi" id="lixi-2" onclick="pickLixi(2)" style="background-image: url('https://img.sanishtech.com/u/fc4c8018c7e6e90d0ded03e3e9fcd21a.png');"></div>
+                </div>
+
+                <button id="shuffle-btn" onclick="startShuffle()">Shuffle</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="closeModal()">&times;</span>
+            
+            <h2></h2>
+            <p style="font-size: 1.2rem; margin: 15px 0;">
+                Mở bát rực rỡ, cả năm may mắn! Bạn đã trúng giải cao nhất! <br>
+                Tỉ lệ nhận thưởng: <span class="highlight">0,02%</span>
+            </p>
+            <p style="font-size: 0.9rem; color: #666;">(hẹn gặp Diệp Anh vào năm sau!)</p>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIC 1: INTRO ---
+        setTimeout(() => {
+            const intro = document.getElementById('intro-section');
+            const main = document.getElementById('main-section');
+            const body = document.body;
+            const html = document.documentElement;
+            intro.classList.add('slide-up');
+            main.classList.add('slide-in');
+            setTimeout(() => {
+                body.style.overflowY = 'auto'; html.style.overflowY = 'auto';
+                main.classList.add('scrollable-mode');
+            }, 1500);
+        }, 8500); 
+
+        // --- LOGIC 2: SCROLL ANIMATION ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.msg-box').forEach(box => observer.observe(box));
+        observer.observe(document.getElementById('game-wrapper'));
+
+        // --- LOGIC 3: GAME LÌ XÌ ---
+        const lixis = document.querySelectorAll('.lixi');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const modal = document.getElementById('result-modal');
+        
+        let positions = [0, 1, 2]; 
+        let isShuffling = false;   
+        let hasPicked = false;     
+        
+        const offsets = ['-200px', '0px', '200px']; 
+
+        function updatePositions() {
+            lixis.forEach((lixi, index) => {
+                const currentPosIndex = positions[index];
+                lixi.style.transform = `translateX(${offsets[currentPosIndex]})`;
+                lixi.style.zIndex = 1; 
+            });
+        }
+        
+        if (window.innerWidth < 768) {
+            offsets[0] = '-110px'; offsets[2] = '110px';
+        }
+        updatePositions();
+
+        async function startShuffle() {
+            if (isShuffling || hasPicked) return;
+            isShuffling = true;
+            shuffleBtn.disabled = true;
+            shuffleBtn.innerText = "shuffling...";
+
+            const shuffleCount = 8;
+            const speed = 350;
+
+            for (let i = 0; i < shuffleCount; i++) {
+                await new Promise(resolve => setTimeout(resolve, speed));
+                shuffleArray(positions);
+                updatePositions();
+            }
+
+            await new Promise(resolve => setTimeout(resolve, speed));
+            isShuffling = false;
+            shuffleBtn.innerText = "pls choose one!";
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        let currentSelectedIndex = -1;
+
+        function pickLixi(index) {
+            if (isShuffling) { alert("shuffling!"); return; }
+            if (shuffleBtn.innerText !== "pls choose one!") { alert("Bạn phải nhấn nút 'Shuffle' trước!"); return; }
+            if (hasPicked) return;
+
+            hasPicked = true;
+            currentSelectedIndex = index;
+            
+            const selectedLixi = document.getElementById(`lixi-${index}`);
+            const currentTransform = selectedLixi.style.transform; 
+            
+            selectedLixi.style.transition = "transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+            selectedLixi.style.transform = `${currentTransform} scale(1.3) rotateY(180deg)`;
+            selectedLixi.style.zIndex = 100;
+
+            setTimeout(() => {
+                showResult();
+            }, 800);
+        }
+
+        function showResult() {
+            modal.style.display = "flex";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+            resetGame();
+        }
+
+        function resetGame() {
+            if(currentSelectedIndex !== -1) {
+                const selectedLixi = document.getElementById(`lixi-${currentSelectedIndex}`);
+                selectedLixi.style.transition = "transform 0.5s ease";
+                updatePositions(); 
+            }
+            hasPicked = false;
+            shuffleBtn.disabled = false;
+            shuffleBtn.innerText = "Tráo Lì Xì (Chơi tiếp)";
+            currentSelectedIndex = -1;
+        }
+    </script>
+</body>
+</html>
